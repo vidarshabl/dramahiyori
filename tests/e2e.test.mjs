@@ -59,9 +59,11 @@ test("subtitle uploads enforce admin access, file validation, and storage readin
 });
 
 test("administrator imports the supplied drama catalog idempotently with static artwork and metadata",async()=>{
+ const addReborn=await request("/api/admin/catalog-import?slug=reborn-rookie",{method:"POST",cookie:adminCookie});
+ assert.equal(addReborn.response.status,200,JSON.stringify(addReborn.data));assert.equal(addReborn.data.created,1);assert.equal(addReborn.data.total,1);
  const imported=await request("/api/admin/catalog-import",{method:"POST",cookie:adminCookie});
  assert.equal(imported.response.status,200,JSON.stringify(imported.data));
-  assert.equal(imported.data.created,11);assert.equal(imported.data.updated,0);assert.equal(imported.data.total,11);
+  assert.equal(imported.data.created,11);assert.equal(imported.data.updated,1);assert.equal(imported.data.total,12);
  const saved=await request("/api/admin/titles",{cookie:adminCookie});
  const queen=saved.data.items.find(item=>item.slug==="queen-of-tears");assert.ok(queen);
  assert.equal(queen.imdb_rating,8.2);assert.equal(queen.total_episodes,16);assert.equal(queen.total_runtime_minutes,1120);
@@ -77,10 +79,22 @@ test("administrator imports the supplied drama catalog idempotently with static 
   const doctorCast=people.data.items.filter(person=>["Lee Jong-suk","Jin Se-yeon","Park Hae-jin","Kang So-ra"].includes(person.name)&&person.credits.some(credit=>credit.title_slug==="doctor-stranger"));
   assert.deepEqual(doctorCast.map(person=>person.name).sort(),["Jin Se-yeon","Kang So-ra","Lee Jong-suk","Park Hae-jin"]);
   for(const imagePath of [doctor.poster_url,doctor.backdrop_url]){const response=await fetch(base+imagePath);assert.equal(response.status,200);assert.match(response.headers.get("content-type")||"",/image\/jpeg/);}
+  const reborn=saved.data.items.find(item=>item.slug==="reborn-rookie");assert.ok(reborn);
+  assert.equal(reborn.title,"Reborn Rookie");assert.equal(reborn.alternative_title,"신입사원 강회장");assert.equal(reborn.release_year,2026);assert.equal(reborn.status,"completed");
+  assert.equal(reborn.imdb_rating,null,"do not invent an IMDb rating that is not confirmed");assert.equal(reborn.total_episodes,12);assert.equal(reborn.runtime_minutes,null);
+  assert.equal(reborn.poster_url,"/drama-media/reborn-rookie-poster.jpg");assert.equal(reborn.backdrop_url,"/drama-media/reborn-rookie-backdrop.jpg");
+  assert.ok(reborn.genres.includes("Fantasy"));
+  const rebornPage=await fetch(base+"/title/reborn-rookie");assert.equal(rebornPage.status,200);const rebornHtml=await rebornPage.text();assert.match(rebornHtml,/Reborn Rookie/);assert.match(rebornHtml,/Lee Jun-young/);assert.doesNotMatch(rebornHtml,/IMDb.*0\.0\/10/);
+  const rebornPeople=await request("/api/admin/cast",{cookie:adminCookie});
+  const rebornCast=rebornPeople.data.items.filter(person=>["Lee Jun-young","Son Hyun-joo","Lee Ju-myoung","Jeon Hye-jin","Jin Goo"].includes(person.name)&&person.credits.some(credit=>credit.title_slug==="reborn-rookie"));
+  assert.deepEqual(rebornCast.map(person=>person.name).sort(),["Jeon Hye-jin","Jin Goo","Lee Ju-myoung","Lee Jun-young","Son Hyun-joo"]);
+  for(const imagePath of [reborn.poster_url,reborn.backdrop_url]){const response=await fetch(base+imagePath);assert.equal(response.status,200);assert.match(response.headers.get("content-type")||"",/image\/jpeg/);}
+  const rebornOnly=await request("/api/admin/catalog-import?slug=reborn-rookie",{method:"POST",cookie:adminCookie});
+  assert.equal(rebornOnly.response.status,200);assert.equal(rebornOnly.data.created,0);assert.equal(rebornOnly.data.updated,0);assert.equal(rebornOnly.data.skipped,1,"targeted add leaves an existing title untouched");
   const doctorOnly=await request("/api/admin/catalog-import?slug=doctor-stranger",{method:"POST",cookie:adminCookie});
   assert.equal(doctorOnly.response.status,200);assert.equal(doctorOnly.data.created,0);assert.equal(doctorOnly.data.updated,0);assert.equal(doctorOnly.data.skipped,1,"targeted add leaves an existing title untouched");
  const rerun=await request("/api/admin/catalog-import",{method:"POST",cookie:adminCookie});assert.equal(rerun.response.status,200);
-  assert.equal(rerun.data.created,0);assert.equal(rerun.data.updated,11);assert.equal(rerun.data.castLinked,0);
+  assert.equal(rerun.data.created,0);assert.equal(rerun.data.updated,12);assert.equal(rerun.data.castLinked,0);
  const once=await request("/api/admin/titles",{cookie:adminCookie});assert.equal(once.data.items.filter(item=>item.slug==="queen-of-tears").length,1);
 });
 
