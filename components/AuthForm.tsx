@@ -20,6 +20,7 @@ export function AuthForm({mode}:{mode:"login"|"register"|"admin"}) {
   } catch(err){setError(err instanceof Error?err.message:"We couldn’t reach the server. Please try again.");} finally{setBusy(false);}
  }
  return <form onSubmit={submit} className="auth-form">
+  {signup&&<div className="bot-trap" aria-hidden="true"><label>Leave this field blank<input name="website" tabIndex={-1} autoComplete="off"/></label></div>}
   {signup&&<label>Display name<input name="displayName" autoComplete="name" minLength={2} maxLength={50} required placeholder="How should we call you?"/></label>}
   <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required placeholder="you@example.com"/></label>
   <label>Password<span className="password-wrap"><input name="password" type={show?"text":"password"} autoComplete={signup?"new-password":admin?"current-password":"current-password"} minLength={signup?12:1} maxLength={128} required placeholder={signup?"At least 12 characters":"Your password"}/><button type="button" onClick={()=>setShow(!show)} aria-label={show?"Hide password":"Show password"}>{show?"Hide":"Show"}</button></span>{signup&&<small>Use at least 12 characters. A longer, unique phrase is even better.</small>}</label>

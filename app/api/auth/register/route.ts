@@ -1,12 +1,15 @@
 import { badRequest, json, readJson, sameOriginOrReject } from "@/lib/api";
 import { createSession } from "@/lib/auth";
-import { createUser, getUserByEmail } from "@/lib/db";
+import { createUser, database, getUserByEmail } from "@/lib/db";
 import { hashPassword, recentAttempts, recordAttempt } from "@/lib/security";
+import { consumeRateLimit } from "@/lib/rate-limit";
 
 export const runtime="nodejs";
 export async function POST(request:Request) {
   const rejected=sameOriginOrReject(request); if(rejected)return rejected;
+  if(!await consumeRateLimit(database,request,"registration-ip",5,24*60*60_000))return badRequest("Too many account attempts from this connection. Please try again tomorrow.",429);
   const body=await readJson(request); if(!body)return badRequest("Enter your details and try again.");
+  if(typeof body.website==="string"&&body.website.trim())return badRequest("We couldn't create your account with those details.");
   const displayName=typeof body.displayName === "string" ? body.displayName.trim() : "";
   const email=typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const password=typeof body.password === "string" ? body.password : "";

@@ -1015,3 +1015,6 @@ button{color:inherit}
 .hero[data-save-data="true"] .hero-art{animation:none!important;transform:none!important}
 .hero[data-save-data="true"] .hero-art-incoming{animation:hero-art-mobile-fade .58s ease both!important}
 .hero[data-save-data="true"] .hero-grain{display:none}
+
+.bot-trap{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+

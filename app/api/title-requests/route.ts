@@ -17,6 +17,7 @@ export async function POST(request: Request) {
   if (rejected) return rejected;
   if (!await consumeRateLimit(database, request, "title-request", 3, 24 * 60 * 60_000)) return badRequest("You have sent the maximum number of title requests for today.", 429);
   const body = await readJson(request);
+  if(typeof body?.website==="string"&&body.website.trim())return json({submitted:true,trackingAvailable:false},201);
   const requestedTitle = typeof body?.title === "string" ? body.title.trim() : "";
   const details = typeof body?.details === "string" ? body.details.trim().slice(0, 1000) : "";
   if (requestedTitle.length < 2 || requestedTitle.length > 120) return badRequest("Enter a title between 2 and 120 characters.");

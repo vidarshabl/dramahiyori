@@ -1,3 +1,4 @@
+import "server-only";
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { database } from "./db.ts";
 
@@ -64,10 +65,32 @@ export function checkSameOrigin(request:Request) {
 
 export async function recentAttempts(email:string) {
   const cutoff = new Date(Date.now()-15*60*1000).toISOString().slice(0,19).replace("T"," ");
-  const normalized=email.toLowerCase().slice(0,254);
-  const row=await database.prepare("SELECT COUNT(*) AS count FROM auth_attempts WHERE email_key=? AND attempted_at>=?").get(normalized,cutoff) as {count:number};
+  const key=attemptKey(email);
+  const row=await database.prepare("SELECT COUNT(*) AS count FROM auth_attempts WHERE email_key=? AND attempted_at>=?").get(key,cutoff) as {count:number};
   return Number(row.count);
 }
 export async function recordAttempt(email:string) {
-  await database.prepare("INSERT INTO auth_attempts(email_key) VALUES(?)").run(email.toLowerCase().slice(0,254));
+  await database.prepare("INSERT INTO auth_attempts(email_key) VALUES(?)").run(attemptKey(email));
+}
+
+const AUTH_ATTEMPT_LIMIT = 5;
+const AUTH_ATTEMPT_WINDOW_MS = 15 * 60 * 1000;
+function attemptKey(email:string) {
+  return createHash("sha256").update(email.toLowerCase().slice(0,254)).digest("hex");
+}
+
+/** Atomically record a bad password, allowing at most five failures per email in 15 minutes. */
+export async function recordFailedAttempt(email:string) {
+  const key=attemptKey(email);
+  const cutoff = new Date(Date.now()-AUTH_ATTEMPT_WINDOW_MS).toISOString().slice(0,19).replace("T"," ");
+  return database.transaction(async (tx) => {
+    const row=await tx.prepare("SELECT COUNT(*) AS count FROM auth_attempts WHERE email_key=? AND attempted_at>=?").get(key,cutoff) as {count:number};
+    if(Number(row.count)>=AUTH_ATTEMPT_LIMIT)return false;
+    await tx.prepare("INSERT INTO auth_attempts(email_key) VALUES(?)").run(key);
+    return true;
+  });
+}
+
+export async function clearFailedAttempts(email:string) {
+  await database.prepare("DELETE FROM auth_attempts WHERE email_key=?").run(attemptKey(email));
 }

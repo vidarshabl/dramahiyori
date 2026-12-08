@@ -1,3 +1,4 @@
+import "server-only";
 import { createClient, type Client, type Transaction } from "@libsql/client";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";

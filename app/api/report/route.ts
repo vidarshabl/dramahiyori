@@ -15,6 +15,7 @@ export async function POST(request: Request) {
   if (!await consumeRateLimit(database, request, "content-report", 6, 10 * 60_000)) return badRequest("You have sent several reports recently. Please try again later.", 429);
   const body = await readJson(request);
   if (!body) return badRequest("Enter the report details.");
+  if(typeof body.website==="string"&&body.website.trim())return json({submitted:true},202);
   const targetType = typeof body.targetType === "string" ? body.targetType : "";
   const targetId = typeof body.targetId === "string" ? body.targetId.trim() : "";
   const reason = typeof body.reason === "string" ? body.reason : "";

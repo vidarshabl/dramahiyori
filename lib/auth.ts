@@ -1,3 +1,4 @@
+import "server-only";
 import { cookies } from "next/headers";
 import { database, getUserById } from "./db";
 import { newSessionToken, tokenHash } from "./security";
