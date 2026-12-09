@@ -8,15 +8,15 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: {
-    default: "DearDrama · Stories that stay",
-    template: "%s · DearDrama",
+    default: "KVERSE.ONLINE",
+    template: "%s · KVERSE.ONLINE",
   },
   description:
     "A cozy corner to discover Korean dramas and movies, save the stories you love, and find your next favorite.",
   openGraph: {
     type: "website",
-    siteName: "DearDrama",
-    title: "DearDrama · Stories that stay",
+    siteName: "KVERSE.ONLINE",
+    title: "KVERSE.ONLINE",
     description: "A cozy corner for stories that stay.",
   },
   manifest: "/manifest.webmanifest",
