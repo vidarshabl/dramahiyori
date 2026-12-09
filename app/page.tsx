@@ -3,6 +3,7 @@ import {MediaRail} from "@/components/MediaRail";
 import {listBrowseOptions,listHomepageSlides,listRecentEpisodeReleases,listTitles} from "@/lib/catalog";
 import {moods} from "@/lib/demo-data";
 import {EpisodeReleaseRail} from "@/components/EpisodeReleaseRail";
+import {ChristmasExperience} from "@/components/ChristmasExperience";
 import {headers} from "next/headers";
 
 export const runtime="nodejs";
@@ -16,6 +17,7 @@ export default async function HomePage(){
  const [popular,romance,comedy,newest,ongoing,completed,movies,china,variety,...yearRows]=await Promise.all([listTitles({sort:"popular"}),listTitles({genre:"Romance"}),listTitles({genre:"Comedy"}),listTitles({sort:"newest"}),listTitles({type:"series",status:"ongoing"}),listTitles({type:"series",status:"completed"}),listTitles({type:"movie"}),listTitles({country:"China"}),listTitles({type:"variety"}),...years.map(year=>listTitles({year:String(year)}))]);
  return <main>
   <FeaturedHero items={heroItems.length?heroItems:all.slice(0,3)} saveDataHint={saveDataHint}/>
+  <div className="home-content christmas-home-content"><ChristmasExperience titles={[...popular,...romance,...comedy,...movies,...newest].filter((title,index,allTitles)=>allTitles.findIndex(candidate=>candidate.id===title.id)===index).slice(0,24)}/></div>
   <div className="home-content"><ContinueWatching/>
    {popular.length>0?<MediaRail title="Trending now" eyebrow="BASED ON RECENT VIEWING ACTIVITY" items={popular.slice(0,8)} href="/browse?sort=popular"/>:<MediaRail title="A place to begin" eyebrow="A FEW STORIES TO GET YOU STARTED" items={all.slice(0,6)} href="/browse"/>}
    <MediaRail title="Ongoing series" eyebrow="A NEW EPISODE, SOON" items={ongoing} href="/browse?type=series&status=ongoing"/>
