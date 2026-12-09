@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { demoTitles, moods } from "./demo-data.ts";
+import { koreanMoviePicks } from "./korean-movie-picks";
 
 type Args = unknown[];
 type Row = Record<string, any>;
@@ -164,6 +165,7 @@ async function createRemoteProvider(urlValue: string, token: string): Promise<Pr
       await provider.run("INSERT OR IGNORE INTO schema_migrations(id) VALUES(?)", [migration]);
     }
   }
+  await seedKoreanMoviePicks(provider);
   return provider;
 }
 
@@ -197,6 +199,7 @@ async function createLocalProvider(): Promise<Provider> {
   }
 
   await seedDemoDataWith(provider);
+  await seedKoreanMoviePicks(provider);
   return provider;
 }
 
@@ -283,6 +286,24 @@ async function seedDemoDataWith(provider: Provider): Promise<void> {
     }
     for (const [key,value] of Object.entries({ brand:"DearDrama", tagline:"A little room for the stories that stay.", contactEmail:"", about:"An independent K-drama discovery experience. Replace this sample copy with your platform details." })) {
       await tx.run("INSERT OR IGNORE INTO site_settings(key,value) VALUES(?,?)", [key,value]);
+    }
+  });
+}
+
+async function seedKoreanMoviePicks(provider: Provider): Promise<void> {
+  await provider.transaction(async (tx) => {
+    for (const movie of koreanMoviePicks) {
+      const exists = await tx.get<{id:string}>("SELECT id FROM titles WHERE slug=? OR lower(title)=lower(?) LIMIT 1", [movie.slug,movie.title]);
+      if (exists) continue;
+      const id = randomUUID();
+      await tx.run(`INSERT INTO titles(id,type,catalog_type,slug,title,alternative_title,synopsis,release_year,country,status,runtime_minutes,poster_url,backdrop_url,published,featured,demo)
+        VALUES(?,'movie','movie',?,?,?,?,?,'South Korea','completed',?,?,?,1,0,0)`, [id,movie.slug,movie.title,movie.koreanTitle,movie.synopsis,movie.year,movie.runtimeMinutes,movie.posterUrl,movie.backdropUrl]);
+      for (const genre of movie.genres) {
+        const genreSlug = slugify(genre);
+        await tx.run("INSERT OR IGNORE INTO genres(id,name,slug) VALUES(?,?,?)", [randomUUID(),genre,genreSlug]);
+        const genreRow = await tx.get<{id:string}>("SELECT id FROM genres WHERE slug=?", [genreSlug]);
+        if (genreRow) await tx.run("INSERT OR IGNORE INTO title_genres(title_id,genre_id) VALUES(?,?)", [id,genreRow.id]);
+      }
     }
   });
 }
