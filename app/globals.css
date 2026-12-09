@@ -181,34 +181,12 @@ button{color:inherit}
 .christmas-pick-link{color:rgba(245,230,205,.65);font-size:7px}
 .christmas-signoff{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;margin:20px 0 0;color:rgba(236,222,199,.61);font:italic 12px var(--serif);text-align:center}
 .christmas-signoff span{color:#dfc18d;font-style:normal;font-size:9px}
-.christmas-village{position:relative;isolation:isolate;height:190px;margin:16px 0 18px;overflow:hidden;border:1px solid rgba(245,225,197,.16);border-radius:15px;background:linear-gradient(180deg,#172337 0%,#31334a 63%,#f0e6e0 63%,#e5d9d6 100%);box-shadow:inset 0 1px rgba(255,255,255,.1),0 15px 35px rgba(0,0,0,.13)}
-.christmas-village::before,.christmas-village::after{position:absolute;z-index:0;right:-4%;bottom:31px;left:-4%;height:53px;border-radius:50% 50% 0 0;background:#fff9f3;content:""}
-.christmas-village::after{right:35%;bottom:20px;left:-8%;height:35px;background:#f8f2ee;opacity:.85}
-.christmas-village-sky{position:absolute;inset:0 0 51px;overflow:hidden;background:radial-gradient(ellipse at 58% 115%,rgba(212,190,215,.38),transparent 39%)}
-.village-star{position:absolute;color:#ffedce;text-shadow:0 0 10px #ffdf9c;animation:village-twinkle 2.3s ease-in-out infinite alternate}
-.village-star-one{top:21px;left:16%;font-size:14px}.village-star-two{top:47px;left:37%;font-size:11px;animation-delay:.8s}.village-star-three{top:19px;right:24%;font-size:12px;animation-delay:1.3s}
-.village-moon{position:absolute;top:18px;right:13%;color:#ffe7b4;font-size:37px;transform:rotate(-24deg);filter:drop-shadow(0 0 13px rgba(255,223,169,.45))}
-.village-santa{position:absolute;z-index:2;top:29px;left:-100px;display:flex;align-items:center;gap:0;font-size:29px;filter:drop-shadow(0 4px 7px rgba(12,9,22,.32));animation:santa-sleigh-flight 13s linear infinite}
-.village-santa>span:first-child{font-size:36px;transform:rotate(-6deg)}.village-santa>span:nth-child(2){margin-left:-9px;font-size:28px;transform:translateY(-9px)}
-.santa-sparkles{position:absolute;top:-13px;right:-22px;color:#ffe6aa;font:13px var(--serif);animation:village-twinkle 1s ease-in-out infinite alternate}
-.village-cloud{position:absolute;color:rgba(248,242,249,.17);font-size:53px}.village-cloud-one{top:45px;left:10%}.village-cloud-two{top:63px;right:26%;font-size:39px}
-.village-ground{position:absolute;z-index:1;right:0;bottom:0;left:0;height:89px;display:flex;align-items:flex-end;justify-content:space-evenly;padding:0 7% 9px}
-.village-tree{position:relative;z-index:2;font-size:43px;filter:drop-shadow(0 4px 3px rgba(54,47,63,.13));animation:tree-sway 3.5s ease-in-out infinite alternate;transform-origin:bottom center}.village-tree-small{font-size:33px;animation-delay:.7s}
-.village-house{position:relative;z-index:2;display:grid;width:105px;height:57px;align-content:center;justify-items:center;gap:4px;border:2px solid #fff4e7;border-bottom:0;border-radius:5px 5px 0 0;background:linear-gradient(135deg,#bd7c79,#8b5b75);box-shadow:inset 0 0 18px rgba(255,213,171,.16),0 4px 10px rgba(39,30,48,.12)}
-.village-house i{position:absolute;top:-14px;width:111px;height:23px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#673f5b;color:#ffcf9e;font-size:12px;font-style:normal;line-height:25px;text-align:center}
-.village-house b{position:absolute;bottom:9px;color:#ffe5aa;font-size:16px;letter-spacing:13px;text-shadow:0 0 9px #ffd88a;white-space:nowrap}.village-house-two{width:82px;height:48px;background:linear-gradient(135deg,#6e8e91,#536d83)}.village-house-two i{width:88px;background:#485d75}.village-house-two b{font-size:14px}
-.village-snowman{position:relative;z-index:3;margin:0 3px 16px;font-size:30px;filter:drop-shadow(0 3px 3px #a9a1a8)}.village-candy{position:relative;z-index:2;margin:0 0 10px;font-size:26px;transform:rotate(-12deg)}.village-gift{position:relative;z-index:2;margin:0 0 6px;font-size:25px;animation:gift-hop 2s ease-in-out infinite}
-.village-caption{position:absolute;z-index:3;right:12px;bottom:9px;color:rgba(89,69,81,.6);font-size:6px;font-weight:700;letter-spacing:1.6px}
 .christmas-wish-box{position:relative;display:flex;min-height:62px;align-items:center;gap:13px;margin:0 0 13px;padding:11px 15px;border:1px dashed rgba(245,218,178,.3);border-radius:12px;background:linear-gradient(105deg,rgba(133,82,103,.15),rgba(242,217,182,.06),rgba(77,106,90,.13))}
 .wish-box-heart{display:grid;width:38px;height:38px;flex:0 0 38px;place-items:center;border-radius:12px;background:rgba(241,211,191,.09);font-size:21px;animation:gift-hop 2.3s ease-in-out infinite}
 .christmas-wish-box p{flex:1;margin:0;color:#f1e5d8;font:italic 14px/1.4 var(--serif)}
 .christmas-wish-box button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border:1px solid rgba(241,214,176,.25);border-radius:999px;background:rgba(255,255,255,.05);color:#f1d9b6;font-size:8px;cursor:pointer;transition:background .2s ease,transform .2s ease}
 .christmas-wish-box button:hover{transform:translateY(-2px);background:rgba(255,255,255,.1)}.christmas-wish-box button span{color:#f2c98b}
 .wish-box-spark{position:absolute;top:5px;right:11px;color:#f4d7a9;font-size:11px;animation:village-twinkle 1.6s ease-in-out infinite alternate}
-@keyframes santa-sleigh-flight{0%{transform:translateX(0) translateY(3px)}30%{transform:translateX(calc(40vw + 100px)) translateY(-6px)}55%{transform:translateX(calc(70vw + 100px)) translateY(2px)}100%{transform:translateX(calc(100vw + 220px)) translateY(-4px)}}
-@keyframes village-twinkle{from{opacity:.45;transform:scale(.82)}to{opacity:1;transform:scale(1.12)}}
-@keyframes tree-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-@keyframes gift-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes christmas-light-glow{from{opacity:.58;filter:brightness(.8)}to{opacity:1;filter:brightness(1.35)}}
 @keyframes stocking-bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-4px) rotate(5deg)}}
 
@@ -1159,8 +1137,8 @@ button{color:inherit}
  .christmas-pick-result{grid-template-columns:36px minmax(0,1fr);max-width:none;flex:1;padding:5px}
  .christmas-pick-art{width:36px;height:49px}
  .christmas-signoff{gap:6px;margin-top:15px;font-size:10px}
- .christmas-village{height:153px;margin:10px 0 13px}.village-ground{height:75px;padding:0 2% 7px}.village-house{width:74px;height:47px}.village-house i{width:80px}.village-house b{font-size:12px;letter-spacing:9px}.village-house-two{width:62px;height:39px}.village-house-two i{width:68px}.village-house-two b{font-size:11px}.village-tree{font-size:34px}.village-tree-small{font-size:27px}.village-snowman{font-size:24px}.village-candy,.village-gift{font-size:20px}.village-caption{font-size:5px}.christmas-wish-box{flex-wrap:wrap;gap:9px;padding:10px}.christmas-wish-box p{min-width:calc(100% - 52px);font-size:12px}.christmas-wish-box button{margin-left:48px}
+ .christmas-wish-box{flex-wrap:wrap;gap:9px;padding:10px}.christmas-wish-box p{min-width:calc(100% - 52px);font-size:12px}.christmas-wish-box button{margin-left:48px}
 }
 @media(max-width:360px){.christmas-experience{padding-left:12px;padding-right:12px}.christmas-mood-card{min-height:128px}.christmas-mood-copy strong{font-size:13px}.christmas-clock{gap:5px}.christmas-countdown-foot{font-size:5px}}
-@media(prefers-reduced-motion:reduce){.christmas-lights i,.stocking-gift,.village-santa,.village-star,.santa-sparkles,.village-tree,.village-gift,.wish-box-heart,.wish-box-spark{animation:none!important}.christmas-mood-card,.christmas-mood-card::after,.christmas-stock-button,.christmas-explore-link,.christmas-wish-box button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.christmas-lights i,.stocking-gift,.wish-box-heart,.wish-box-spark{animation:none!important}.christmas-mood-card,.christmas-mood-card::after,.christmas-stock-button,.christmas-explore-link,.christmas-wish-box button{transition:none!important}}
 

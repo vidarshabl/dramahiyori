@@ -64,19 +64,6 @@ export function ChristmasExperience({titles}:{titles:TitleSummary[]}) {
    </Link>)}</div>
   </div>
 
-  <div className="christmas-village" aria-label="A tiny Christmas village with Santa flying across the snowy sky">
-   <div className="christmas-village-sky" aria-hidden="true">
-    <span className="village-star village-star-one">✦</span><span className="village-star village-star-two">✧</span><span className="village-star village-star-three">✦</span>
-    <span className="village-moon">☾</span>
-    <span className="village-santa" aria-hidden="true"><span>🛷</span><span>🎅🏻</span><span className="santa-sparkles">✦ ✧</span></span>
-    <span className="village-cloud village-cloud-one">☁</span><span className="village-cloud village-cloud-two">☁</span>
-   </div>
-   <div className="village-ground" aria-hidden="true">
-    <span className="village-tree">🎄</span><span className="village-house village-house-one"><i>▰</i><b>▣ ▣</b></span><span className="village-house village-house-two"><i>▰</i><b>▣ ▣</b></span><span className="village-snowman">☃️</span><span className="village-tree village-tree-small">🎄</span><span className="village-candy">🍭</span><span className="village-gift">🎁</span>
-   </div>
-   <span className="village-caption">SANTA’S STORYBOOK STOP</span>
-  </div>
-
   <div className="christmas-wish-box" aria-live="polite">
    <span className="wish-box-heart" aria-hidden="true">💌</span>
    <p>{holidayWishes[wishIndex]}</p>
