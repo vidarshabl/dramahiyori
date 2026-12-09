@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { PublicChrome } from "@/components/SiteChrome";
-import { SiteSanta } from "@/components/SiteSanta";
 import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 import { getSiteUrl } from "@/lib/site-url";
 import { dmSans, notoSansSinhala, parisienne, playfairDisplay } from "./fonts";
@@ -39,7 +38,6 @@ export default function RootLayout({
     <html lang="en" className={`${dmSans.variable} ${playfairDisplay.variable} ${parisienne.variable} ${notoSansSinhala.variable}`}>
       <body>
         <ServiceWorkerRegistration />
-        <SiteSanta />
         <PublicChrome>{children}</PublicChrome>
       </body>
     </html>
